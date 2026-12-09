@@ -1,0 +1,1242 @@
+{
+  "scope": "Generated local CSV workloads; actual subprocess processing times. Agent-authored benchmark, not production evidence or an independent productivity study.",
+  "model": "RandomForestRegressor, 100 trees, seed 42, grouped 75/25 input-hash split",
+  "metrics": {
+    "training_samples": 90,
+    "test_samples": 30,
+    "training_files": 45,
+    "test_files": 15,
+    "model_mae_seconds": 0.03920123414817709,
+    "baseline_mae_seconds": 0.10889125332469121,
+    "features": [
+      "log_input_bytes",
+      "columns_count",
+      "operation",
+      "trim",
+      "deduplicate"
+    ],
+    "group_overlap": 0
+  },
+  "measured_jobs": 120,
+  "distinct_files": 60,
+  "replays": [
+    {
+      "seed": 11,
+      "policy": "fifo",
+      "mean_wait_seconds": 6.21558844333631,
+      "p95_wait_seconds": 12.205379860001264,
+      "max_wait_seconds": 12.86956389991101,
+      "mean_completion_seconds": 7.171287233335898,
+      "p95_completion_seconds": 13.215957750001689,
+      "throughput_jobs_per_second": 2.058800325533507
+    },
+    {
+      "seed": 11,
+      "policy": "shortest",
+      "mean_wait_seconds": 5.91631001335724,
+      "p95_wait_seconds": 11.814526655030201,
+      "max_wait_seconds": 12.623758400010411,
+      "mean_completion_seconds": 6.872008803356827,
+      "p95_completion_seconds": 13.101425095001467,
+      "throughput_jobs_per_second": 2.0577937690617505
+    },
+    {
+      "seed": 11,
+      "policy": "ageing",
+      "mean_wait_seconds": 5.91631001335724,
+      "p95_wait_seconds": 11.814526655030201,
+      "max_wait_seconds": 12.623758400010411,
+      "mean_completion_seconds": 6.872008803356827,
+      "p95_completion_seconds": 13.101425095001467,
+      "throughput_jobs_per_second": 2.0577937690617505
+    },
+    {
+      "seed": 22,
+      "policy": "fifo",
+      "mean_wait_seconds": 6.443823869986227,
+      "p95_wait_seconds": 12.030497445000218,
+      "max_wait_seconds": 13.028116899984889,
+      "mean_completion_seconds": 7.399522659985815,
+      "p95_completion_seconds": 13.2001024499943,
+      "throughput_jobs_per_second": 2.0366397188023275
+    },
+    {
+      "seed": 22,
+      "policy": "shortest",
+      "mean_wait_seconds": 5.892875776692138,
+      "p95_wait_seconds": 12.33816468503093,
+      "max_wait_seconds": 12.712378100003116,
+      "mean_completion_seconds": 6.848574566691726,
+      "p95_completion_seconds": 13.626648995008434,
+      "throughput_jobs_per_second": 2.0457628000668775
+    },
+    {
+      "seed": 22,
+      "policy": "ageing",
+      "mean_wait_seconds": 5.892875776692138,
+      "p95_wait_seconds": 12.33816468503093,
+      "max_wait_seconds": 12.712378100003116,
+      "mean_completion_seconds": 6.848574566691726,
+      "p95_completion_seconds": 13.626648995008434,
+      "throughput_jobs_per_second": 2.0457628000668775
+    },
+    {
+      "seed": 33,
+      "policy": "fifo",
+      "mean_wait_seconds": 6.3756877433237005,
+      "p95_wait_seconds": 12.352041669999016,
+      "max_wait_seconds": 13.270898700028193,
+      "mean_completion_seconds": 7.331386533323288,
+      "p95_completion_seconds": 13.315588070004015,
+      "throughput_jobs_per_second": 2.0382080303271963
+    },
+    {
+      "seed": 33,
+      "policy": "shortest",
+      "mean_wait_seconds": 5.898330576686809,
+      "p95_wait_seconds": 12.118747990067346,
+      "max_wait_seconds": 12.919419899978674,
+      "mean_completion_seconds": 6.8540293666863965,
+      "p95_completion_seconds": 13.40564643003861,
+      "throughput_jobs_per_second": 2.0584063328324587
+    },
+    {
+      "seed": 33,
+      "policy": "ageing",
+      "mean_wait_seconds": 5.898330576686809,
+      "p95_wait_seconds": 12.118747990067346,
+      "max_wait_seconds": 12.919419899978674,
+      "mean_completion_seconds": 6.8540293666863965,
+      "p95_completion_seconds": 13.40564643003861,
+      "throughput_jobs_per_second": 2.0584063328324587
+    }
+  ],
+  "live": [
+    {
+      "policy": "fifo",
+      "jobs": 6,
+      "workers": 2,
+      "elapsed_seconds": 5.463791200018022,
+      "mean_wait_seconds": 2.3461553333333334,
+      "p95_wait_seconds": 4.3970667500000005,
+      "max_wait_seconds": 4.460985,
+      "mean_completion_seconds": 3.77699,
+      "p95_completion_seconds": 5.216997500000001,
+      "throughput_jobs_per_second": 1.098138596507899
+    },
+    {
+      "policy": "shortest",
+      "jobs": 6,
+      "workers": 2,
+      "elapsed_seconds": 2.954613399982918,
+      "mean_wait_seconds": 1.0814975,
+      "p95_wait_seconds": 2.1868225,
+      "max_wait_seconds": 2.281456,
+      "mean_completion_seconds": 1.9145328333333334,
+      "p95_completion_seconds": 3.09051325,
+      "throughput_jobs_per_second": 2.030722530411149
+    },
+    {
+      "policy": "ageing",
+      "jobs": 6,
+      "workers": 2,
+      "elapsed_seconds": 2.9993352000019513,
+      "mean_wait_seconds": 1.0314611666666667,
+      "p95_wait_seconds": 1.97212125,
+      "max_wait_seconds": 1.97976,
+      "mean_completion_seconds": 1.8970656666666668,
+      "p95_completion_seconds": 2.9810695000000003,
+      "throughput_jobs_per_second": 2.0004432982335874
+    }
+  ],
+  "ageing_threshold_seconds": 60,
+  "limitations": [
+    "Replay holds each measured duration fixed and omits database/OS contention.",
+    "Live comparisons use six identical held-out jobs once per policy, with sequential policy order; cache and timing noise can affect results.",
+    "Runtime includes child-process startup and processing on this computer; predictions may not generalise to another computer or user dataset.",
+    "Source file identity is split before fitting. Generated files share a generator, so this is not a production distribution.",
+    "The 60-second ageing threshold may not trigger on these short batches; fairness behaviour is separately tested with long-wait synthetic schedules."
+  ],
+  "samples": [
+    {
+      "input_hash": "3db5c8996dcc1e751efe49c40cfcf49350bca3c9b6346c5b552876cbc0351f81",
+      "operation": "profile",
+      "input_bytes": 6375,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8426278000115417
+    },
+    {
+      "input_hash": "3db5c8996dcc1e751efe49c40cfcf49350bca3c9b6346c5b552876cbc0351f81",
+      "operation": "clean",
+      "input_bytes": 6375,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8419128000386991
+    },
+    {
+      "input_hash": "a52486e14dabd46a2bc1835a958353f066ff747fd87d4411287cf5373c815f53",
+      "operation": "profile",
+      "input_bytes": 101408,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8394566000206396
+    },
+    {
+      "input_hash": "a52486e14dabd46a2bc1835a958353f066ff747fd87d4411287cf5373c815f53",
+      "operation": "clean",
+      "input_bytes": 101408,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8540656000259332
+    },
+    {
+      "input_hash": "c2c6b38a661f7236fb0422ed08b80228f1df38aa1d32dec945c62445172c5075",
+      "operation": "profile",
+      "input_bytes": 1079582,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8451478999922983
+    },
+    {
+      "input_hash": "c2c6b38a661f7236fb0422ed08b80228f1df38aa1d32dec945c62445172c5075",
+      "operation": "clean",
+      "input_bytes": 1079582,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.946297999995295
+    },
+    {
+      "input_hash": "d6733ce58f2a3bfa0784953d992f18c635816b0695fa51582874215569c9225f",
+      "operation": "profile",
+      "input_bytes": 794192,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8493343999725766
+    },
+    {
+      "input_hash": "d6733ce58f2a3bfa0784953d992f18c635816b0695fa51582874215569c9225f",
+      "operation": "clean",
+      "input_bytes": 794192,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8407126999809407
+    },
+    {
+      "input_hash": "bc1024a9e2246fd9382277adb88bcf12702957b77241a849e84afd283873e6fa",
+      "operation": "profile",
+      "input_bytes": 4055559,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.345553099992685
+    },
+    {
+      "input_hash": "bc1024a9e2246fd9382277adb88bcf12702957b77241a849e84afd283873e6fa",
+      "operation": "clean",
+      "input_bytes": 4055559,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.0997970000025816
+    },
+    {
+      "input_hash": "bdccf9969adb1ee06c26493dc6868aed5bee03e26216e6f497dde492cd73f165",
+      "operation": "profile",
+      "input_bytes": 27135,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8430027000140399
+    },
+    {
+      "input_hash": "bdccf9969adb1ee06c26493dc6868aed5bee03e26216e6f497dde492cd73f165",
+      "operation": "clean",
+      "input_bytes": 27135,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8427488000015728
+    },
+    {
+      "input_hash": "2f162be33adb89f39dafd767fbfe6349796c5dcf4fae9dc35e93bdc579ace7b8",
+      "operation": "profile",
+      "input_bytes": 47649,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8430142999859527
+    },
+    {
+      "input_hash": "2f162be33adb89f39dafd767fbfe6349796c5dcf4fae9dc35e93bdc579ace7b8",
+      "operation": "clean",
+      "input_bytes": 47649,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8474984999629669
+    },
+    {
+      "input_hash": "9fb2888f29d956fa3526a6890bd54bba17dac8c44b65b8a4447b30683347b868",
+      "operation": "profile",
+      "input_bytes": 540700,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8457127999863587
+    },
+    {
+      "input_hash": "9fb2888f29d956fa3526a6890bd54bba17dac8c44b65b8a4447b30683347b868",
+      "operation": "clean",
+      "input_bytes": 540700,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8452317999908701
+    },
+    {
+      "input_hash": "a11dc7ca5e9c95b689ab659118bc31c79e465e6bbd834c8d8f11225a6496955b",
+      "operation": "profile",
+      "input_bytes": 3373153,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.0961753000156023
+    },
+    {
+      "input_hash": "a11dc7ca5e9c95b689ab659118bc31c79e465e6bbd834c8d8f11225a6496955b",
+      "operation": "clean",
+      "input_bytes": 3373153,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.1214442999917082
+    },
+    {
+      "input_hash": "68c700e06f02a3bbd4c10b4b460a17ebf48cc4ab7c84c3ad566c053b3bcdc578",
+      "operation": "profile",
+      "input_bytes": 1905746,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.397424900031183
+    },
+    {
+      "input_hash": "68c700e06f02a3bbd4c10b4b460a17ebf48cc4ab7c84c3ad566c053b3bcdc578",
+      "operation": "clean",
+      "input_bytes": 1905746,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.1225795000209473
+    },
+    {
+      "input_hash": "a528127f43f8af48464553ec28ff430c57b409625e79f8baaf6ddfe4d3f290d2",
+      "operation": "profile",
+      "input_bytes": 13568,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 2.9006597999832593
+    },
+    {
+      "input_hash": "a528127f43f8af48464553ec28ff430c57b409625e79f8baaf6ddfe4d3f290d2",
+      "operation": "clean",
+      "input_bytes": 13568,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8456709000165574
+    },
+    {
+      "input_hash": "7ad441f7b7a17824ba30372317515f3ce87f99535201a7eaed5236512476515b",
+      "operation": "profile",
+      "input_bytes": 202376,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8423288999474607
+    },
+    {
+      "input_hash": "7ad441f7b7a17824ba30372317515f3ce87f99535201a7eaed5236512476515b",
+      "operation": "clean",
+      "input_bytes": 202376,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8428209999692626
+    },
+    {
+      "input_hash": "072572a10a1e334e46ef0a411a54b3b3c450b136d1dc98ce6caf057d27c3aa52",
+      "operation": "profile",
+      "input_bytes": 254119,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8450216999626718
+    },
+    {
+      "input_hash": "072572a10a1e334e46ef0a411a54b3b3c450b136d1dc98ce6caf057d27c3aa52",
+      "operation": "clean",
+      "input_bytes": 254119,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8435765000176616
+    },
+    {
+      "input_hash": "09ed38c8357e4f1a1325f3c24729bfae0c39f58c39791f6f39f3b30bc929b4b3",
+      "operation": "profile",
+      "input_bytes": 1689746,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.0967311999993399
+    },
+    {
+      "input_hash": "09ed38c8357e4f1a1325f3c24729bfae0c39f58c39791f6f39f3b30bc929b4b3",
+      "operation": "clean",
+      "input_bytes": 1689746,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8531379000050947
+    },
+    {
+      "input_hash": "bb8095a0cf074655ddbe2154462711d2602045bf4b7a350a2fc19f89d26022f9",
+      "operation": "profile",
+      "input_bytes": 8095685,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.6119905000086874
+    },
+    {
+      "input_hash": "bb8095a0cf074655ddbe2154462711d2602045bf4b7a350a2fc19f89d26022f9",
+      "operation": "clean",
+      "input_bytes": 8095685,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.3494878999772482
+    },
+    {
+      "input_hash": "a06ebeeee7c9e65255570c042c29556ffcba3449b11cbb4c056fdf33f6682aa6",
+      "operation": "profile",
+      "input_bytes": 6385,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8576457999879494
+    },
+    {
+      "input_hash": "a06ebeeee7c9e65255570c042c29556ffcba3449b11cbb4c056fdf33f6682aa6",
+      "operation": "clean",
+      "input_bytes": 6385,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8440825999714434
+    },
+    {
+      "input_hash": "fee5cfacd86b9d0a0596df6252b34bc32a60bd07e0cfd5a1d26b99ad1ee8baa2",
+      "operation": "profile",
+      "input_bytes": 101407,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8447889999952167
+    },
+    {
+      "input_hash": "fee5cfacd86b9d0a0596df6252b34bc32a60bd07e0cfd5a1d26b99ad1ee8baa2",
+      "operation": "clean",
+      "input_bytes": 101407,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8447698000236414
+    },
+    {
+      "input_hash": "98f65c7d115ba65fd7093fc9de35e7ccf01c645af1bd9539c6fff3a283823a70",
+      "operation": "profile",
+      "input_bytes": 1079414,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8456964999786578
+    },
+    {
+      "input_hash": "98f65c7d115ba65fd7093fc9de35e7ccf01c645af1bd9539c6fff3a283823a70",
+      "operation": "clean",
+      "input_bytes": 1079414,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8555922000086866
+    },
+    {
+      "input_hash": "0d1a6500fc11575b60751b91935e2accbdf81755f53a3b6bc7913fcfac3549ea",
+      "operation": "profile",
+      "input_bytes": 794120,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.845093900046777
+    },
+    {
+      "input_hash": "0d1a6500fc11575b60751b91935e2accbdf81755f53a3b6bc7913fcfac3549ea",
+      "operation": "clean",
+      "input_bytes": 794120,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8436125000007451
+    },
+    {
+      "input_hash": "acf9101ff8ce4d62bb57d69fdb95f4ab561663fd898f28f6152a388964ee765d",
+      "operation": "profile",
+      "input_bytes": 4055539,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.359693500038702
+    },
+    {
+      "input_hash": "acf9101ff8ce4d62bb57d69fdb95f4ab561663fd898f28f6152a388964ee765d",
+      "operation": "clean",
+      "input_bytes": 4055539,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.10758969996823
+    },
+    {
+      "input_hash": "8cb52bd2f16c524eb40ed34ab90441c40ebc3bcbe81aab95c41c709fd4d507b2",
+      "operation": "profile",
+      "input_bytes": 27074,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8437806000001729
+    },
+    {
+      "input_hash": "8cb52bd2f16c524eb40ed34ab90441c40ebc3bcbe81aab95c41c709fd4d507b2",
+      "operation": "clean",
+      "input_bytes": 27074,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8447148999548517
+    },
+    {
+      "input_hash": "79d91ba7cf4e4ef2d4c7c5cbbd14e3a3b3893f4f98285607e7917d143966b861",
+      "operation": "profile",
+      "input_bytes": 47734,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8460962999961339
+    },
+    {
+      "input_hash": "79d91ba7cf4e4ef2d4c7c5cbbd14e3a3b3893f4f98285607e7917d143966b861",
+      "operation": "clean",
+      "input_bytes": 47734,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8450539999757893
+    },
+    {
+      "input_hash": "41a23883889172c595069c2db3fad8ea083843fcc4a051b166d79f254ac813d5",
+      "operation": "profile",
+      "input_bytes": 540910,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8569631000282243
+    },
+    {
+      "input_hash": "41a23883889172c595069c2db3fad8ea083843fcc4a051b166d79f254ac813d5",
+      "operation": "clean",
+      "input_bytes": 540910,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.847639599989634
+    },
+    {
+      "input_hash": "fbc9f1f2b53b4cd46938777e5d538511d603678ab8586bee36964b6855bc61a4",
+      "operation": "profile",
+      "input_bytes": 3373092,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.0960371000110172
+    },
+    {
+      "input_hash": "fbc9f1f2b53b4cd46938777e5d538511d603678ab8586bee36964b6855bc61a4",
+      "operation": "clean",
+      "input_bytes": 3373092,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.1074324999935925
+    },
+    {
+      "input_hash": "a9062b6e8f9792f5dc088699428f956548fcfa5279f1b2bdae127e005569d8ef",
+      "operation": "profile",
+      "input_bytes": 1906380,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.097041800036095
+    },
+    {
+      "input_hash": "a9062b6e8f9792f5dc088699428f956548fcfa5279f1b2bdae127e005569d8ef",
+      "operation": "clean",
+      "input_bytes": 1906380,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.1100611999863759
+    },
+    {
+      "input_hash": "42022a9a7981a522bdaff81430f2e325c4d892cab5d7ca764cbaa1396fb7c6b7",
+      "operation": "profile",
+      "input_bytes": 13575,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8590639000176452
+    },
+    {
+      "input_hash": "42022a9a7981a522bdaff81430f2e325c4d892cab5d7ca764cbaa1396fb7c6b7",
+      "operation": "clean",
+      "input_bytes": 13575,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8452417000080459
+    },
+    {
+      "input_hash": "377efa6e6e6c8bb8ff6b9becb5f4aa214414c2dda8588c150604aa1adcf58a2d",
+      "operation": "profile",
+      "input_bytes": 202456,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8525074999779463
+    },
+    {
+      "input_hash": "377efa6e6e6c8bb8ff6b9becb5f4aa214414c2dda8588c150604aa1adcf58a2d",
+      "operation": "clean",
+      "input_bytes": 202456,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8474516000133008
+    },
+    {
+      "input_hash": "c2deb63afe66d5d356151c0f75a574d6a2890556cfa70e99ce285bab3ab5616c",
+      "operation": "profile",
+      "input_bytes": 254113,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8486875999951735
+    },
+    {
+      "input_hash": "c2deb63afe66d5d356151c0f75a574d6a2890556cfa70e99ce285bab3ab5616c",
+      "operation": "clean",
+      "input_bytes": 254113,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8621329999878071
+    },
+    {
+      "input_hash": "071a339d0c6d2efa456d1c38e46f7e0c506db52d5c3ee54c813014c3976b6bf9",
+      "operation": "profile",
+      "input_bytes": 1689806,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.096869099943433
+    },
+    {
+      "input_hash": "071a339d0c6d2efa456d1c38e46f7e0c506db52d5c3ee54c813014c3976b6bf9",
+      "operation": "clean",
+      "input_bytes": 1689806,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8473687000223435
+    },
+    {
+      "input_hash": "761120806eab467280b74d9075e27122e8450f1d4f24095e05aad9f096fa4aad",
+      "operation": "profile",
+      "input_bytes": 8095891,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.6033015999710187
+    },
+    {
+      "input_hash": "761120806eab467280b74d9075e27122e8450f1d4f24095e05aad9f096fa4aad",
+      "operation": "clean",
+      "input_bytes": 8095891,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.349770599976182
+    },
+    {
+      "input_hash": "15f23ecba72391654634e2ccfd2332786a28786df4606db5484b8a55b401c1d6",
+      "operation": "profile",
+      "input_bytes": 6375,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8609340999973938
+    },
+    {
+      "input_hash": "15f23ecba72391654634e2ccfd2332786a28786df4606db5484b8a55b401c1d6",
+      "operation": "clean",
+      "input_bytes": 6375,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8508686000132002
+    },
+    {
+      "input_hash": "fe4c1396054a0daca704b26762ae8e6052abc0f1708d93558b485249a70147ef",
+      "operation": "profile",
+      "input_bytes": 101350,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8526963999611326
+    },
+    {
+      "input_hash": "fe4c1396054a0daca704b26762ae8e6052abc0f1708d93558b485249a70147ef",
+      "operation": "clean",
+      "input_bytes": 101350,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.9445999999879859
+    },
+    {
+      "input_hash": "2cc177d879f3ab61a163a9d3dfbc2c0502320e53ec35a6567178b68c7dd493fc",
+      "operation": "profile",
+      "input_bytes": 1079443,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8481256000231951
+    },
+    {
+      "input_hash": "2cc177d879f3ab61a163a9d3dfbc2c0502320e53ec35a6567178b68c7dd493fc",
+      "operation": "clean",
+      "input_bytes": 1079443,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8516926000011154
+    },
+    {
+      "input_hash": "865b142a203375e3039815d75430240df8c81d205afafbb31d04f5a77682dee6",
+      "operation": "profile",
+      "input_bytes": 793939,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.961068999953568
+    },
+    {
+      "input_hash": "865b142a203375e3039815d75430240df8c81d205afafbb31d04f5a77682dee6",
+      "operation": "clean",
+      "input_bytes": 793939,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8461008000303991
+    },
+    {
+      "input_hash": "d2f4926773d125684f86c62cc038f6f8a9fe1d95d95a6bf42988fa077cf0d3d3",
+      "operation": "profile",
+      "input_bytes": 4056403,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.352078599971719
+    },
+    {
+      "input_hash": "d2f4926773d125684f86c62cc038f6f8a9fe1d95d95a6bf42988fa077cf0d3d3",
+      "operation": "clean",
+      "input_bytes": 4056403,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.1044574999832548
+    },
+    {
+      "input_hash": "ab60cc7a8690eb34d44cf5e84f623b26db35091c08a6edef1c3718041ace6c37",
+      "operation": "profile",
+      "input_bytes": 27064,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8514874000102282
+    },
+    {
+      "input_hash": "ab60cc7a8690eb34d44cf5e84f623b26db35091c08a6edef1c3718041ace6c37",
+      "operation": "clean",
+      "input_bytes": 27064,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8471100999740884
+    },
+    {
+      "input_hash": "37202ab8fda02417516b30caf814af0d674497a5337694c9f7eb04d3b8043ec4",
+      "operation": "profile",
+      "input_bytes": 47679,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8462935999850743
+    },
+    {
+      "input_hash": "37202ab8fda02417516b30caf814af0d674497a5337694c9f7eb04d3b8043ec4",
+      "operation": "clean",
+      "input_bytes": 47679,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8497231000219472
+    },
+    {
+      "input_hash": "c456cb5ad79d1c37424d45463c9239cf3180afab30ead6ec5ea6255e12da38d8",
+      "operation": "profile",
+      "input_bytes": 540843,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8482555000227876
+    },
+    {
+      "input_hash": "c456cb5ad79d1c37424d45463c9239cf3180afab30ead6ec5ea6255e12da38d8",
+      "operation": "clean",
+      "input_bytes": 540843,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.9634537000092678
+    },
+    {
+      "input_hash": "7b72262627fa77dc00d66528f0bfe0b65c7273ca1f56a13a21ab97e12bb814da",
+      "operation": "profile",
+      "input_bytes": 3373328,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.0999615999753587
+    },
+    {
+      "input_hash": "7b72262627fa77dc00d66528f0bfe0b65c7273ca1f56a13a21ab97e12bb814da",
+      "operation": "clean",
+      "input_bytes": 3373328,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.9691154000465758
+    },
+    {
+      "input_hash": "ed26c0741bc9ab2e705045657c99c7c6aa88bfb5305c11017609ac0400061d61",
+      "operation": "profile",
+      "input_bytes": 1906226,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.1011162999784574
+    },
+    {
+      "input_hash": "ed26c0741bc9ab2e705045657c99c7c6aa88bfb5305c11017609ac0400061d61",
+      "operation": "clean",
+      "input_bytes": 1906226,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.0984276999952272
+    },
+    {
+      "input_hash": "3ad57c12ba3c2bffae4489a24f5ac5cd63b61c69d348dde702ac6bcf3de273bf",
+      "operation": "profile",
+      "input_bytes": 13593,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8509061999502592
+    },
+    {
+      "input_hash": "3ad57c12ba3c2bffae4489a24f5ac5cd63b61c69d348dde702ac6bcf3de273bf",
+      "operation": "clean",
+      "input_bytes": 13593,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8610876000020653
+    },
+    {
+      "input_hash": "bf77e189a0e4401cec3ed9dab0d1e48fb6856d59f4d6189072fef5fbbc626ec7",
+      "operation": "profile",
+      "input_bytes": 202428,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8479128999751993
+    },
+    {
+      "input_hash": "bf77e189a0e4401cec3ed9dab0d1e48fb6856d59f4d6189072fef5fbbc626ec7",
+      "operation": "clean",
+      "input_bytes": 202428,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8481561000226066
+    },
+    {
+      "input_hash": "c9664bc0a98a594963ca183cd5cee007371e2ce13c1fad6df0b933c687a8db43",
+      "operation": "profile",
+      "input_bytes": 254002,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8462490999954753
+    },
+    {
+      "input_hash": "c9664bc0a98a594963ca183cd5cee007371e2ce13c1fad6df0b933c687a8db43",
+      "operation": "clean",
+      "input_bytes": 254002,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8543166000163183
+    },
+    {
+      "input_hash": "2699013f2984a3494da0684479ad026b6d2fd026d48a83bf5c3e870da4fc40c2",
+      "operation": "profile",
+      "input_bytes": 1689888,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.1015549000003375
+    },
+    {
+      "input_hash": "2699013f2984a3494da0684479ad026b6d2fd026d48a83bf5c3e870da4fc40c2",
+      "operation": "clean",
+      "input_bytes": 1689888,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8496034999843687
+    },
+    {
+      "input_hash": "4656fda388b4b768c27ee20cc2b3b53519faac93a5202c4318ea359faf2fad99",
+      "operation": "profile",
+      "input_bytes": 8095164,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.6174371000379324
+    },
+    {
+      "input_hash": "4656fda388b4b768c27ee20cc2b3b53519faac93a5202c4318ea359faf2fad99",
+      "operation": "clean",
+      "input_bytes": 8095164,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.3518767000059597
+    },
+    {
+      "input_hash": "0ac7ae256933a1b425688c01a3268d2383c7a8a39ece7ae00e255efa250d2f33",
+      "operation": "profile",
+      "input_bytes": 6361,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.851814599998761
+    },
+    {
+      "input_hash": "0ac7ae256933a1b425688c01a3268d2383c7a8a39ece7ae00e255efa250d2f33",
+      "operation": "clean",
+      "input_bytes": 6361,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8515437000314705
+    },
+    {
+      "input_hash": "1f7998026579165f9322f0b5bccabe5e010402101ae7f36e2e88b65985fe0f03",
+      "operation": "profile",
+      "input_bytes": 101441,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8493433000403456
+    },
+    {
+      "input_hash": "1f7998026579165f9322f0b5bccabe5e010402101ae7f36e2e88b65985fe0f03",
+      "operation": "clean",
+      "input_bytes": 101441,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8510661999462172
+    },
+    {
+      "input_hash": "8799b6fa533befe0fee26b74218986b375e8b7b3c230255228b601a869dedbc3",
+      "operation": "profile",
+      "input_bytes": 1079620,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8504188999650069
+    },
+    {
+      "input_hash": "8799b6fa533befe0fee26b74218986b375e8b7b3c230255228b601a869dedbc3",
+      "operation": "clean",
+      "input_bytes": 1079620,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8506664999877103
+    },
+    {
+      "input_hash": "858e7f232f89d8d0a7795db01ab5d98c3a1dd38f286382b13c03ecdf1ca7ddb1",
+      "operation": "profile",
+      "input_bytes": 794136,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8628770000068471
+    },
+    {
+      "input_hash": "858e7f232f89d8d0a7795db01ab5d98c3a1dd38f286382b13c03ecdf1ca7ddb1",
+      "operation": "clean",
+      "input_bytes": 794136,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8635151000344194
+    },
+    {
+      "input_hash": "dc1cc3de92954164b98dfa3f9bba709dcc5d066855c17e515775cd11367b7f50",
+      "operation": "profile",
+      "input_bytes": 4055797,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.354961999983061
+    },
+    {
+      "input_hash": "dc1cc3de92954164b98dfa3f9bba709dcc5d066855c17e515775cd11367b7f50",
+      "operation": "clean",
+      "input_bytes": 4055797,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.2072337999707088
+    },
+    {
+      "input_hash": "9f44aa39cd2e93e487c39c9ed7e7592f1bef802071f0dc9b9ab9aee3e238fbba",
+      "operation": "profile",
+      "input_bytes": 27104,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.852010800037533
+    },
+    {
+      "input_hash": "9f44aa39cd2e93e487c39c9ed7e7592f1bef802071f0dc9b9ab9aee3e238fbba",
+      "operation": "clean",
+      "input_bytes": 27104,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8516169000067748
+    },
+    {
+      "input_hash": "0ea2ca1f39535ac46946290ae4a1debab7694ccdbdfc965199978a7ac6fda9c8",
+      "operation": "profile",
+      "input_bytes": 47753,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.9626881000003777
+    },
+    {
+      "input_hash": "0ea2ca1f39535ac46946290ae4a1debab7694ccdbdfc965199978a7ac6fda9c8",
+      "operation": "clean",
+      "input_bytes": 47753,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8496776000247337
+    },
+    {
+      "input_hash": "2000368a5fc08811a764ea6f257ed853599dfde8dbb0bb3214c03e23f73d066b",
+      "operation": "profile",
+      "input_bytes": 540765,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8638633000082336
+    },
+    {
+      "input_hash": "2000368a5fc08811a764ea6f257ed853599dfde8dbb0bb3214c03e23f73d066b",
+      "operation": "clean",
+      "input_bytes": 540765,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.9571267999708652
+    },
+    {
+      "input_hash": "dd9caa1da51818753e16865869a1e29d3a12382c8c4e9da32aa1c6077d4f8ce9",
+      "operation": "profile",
+      "input_bytes": 3373295,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.102915800001938
+    },
+    {
+      "input_hash": "dd9caa1da51818753e16865869a1e29d3a12382c8c4e9da32aa1c6077d4f8ce9",
+      "operation": "clean",
+      "input_bytes": 3373295,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.1051167999976315
+    },
+    {
+      "input_hash": "dec8ccebd370333cfc7434b96849e376259b8fc16046abba3a5c7afa02d2576a",
+      "operation": "profile",
+      "input_bytes": 1905689,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.1058161000255495
+    },
+    {
+      "input_hash": "dec8ccebd370333cfc7434b96849e376259b8fc16046abba3a5c7afa02d2576a",
+      "operation": "clean",
+      "input_bytes": 1905689,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.1020289000007324
+    },
+    {
+      "input_hash": "e17d2a68dabf955327207f197cb63b55d6e911f0bb6afb9a5657d97bc45fd661",
+      "operation": "profile",
+      "input_bytes": 13579,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8510844999691471
+    },
+    {
+      "input_hash": "e17d2a68dabf955327207f197cb63b55d6e911f0bb6afb9a5657d97bc45fd661",
+      "operation": "clean",
+      "input_bytes": 13579,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8639732000301592
+    },
+    {
+      "input_hash": "bd6bcfeb4822e7f3267e1b5237ee4cb2f97bb73a6faadf9778783ca1d7c7f41b",
+      "operation": "profile",
+      "input_bytes": 202464,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.857122499961406
+    },
+    {
+      "input_hash": "bd6bcfeb4822e7f3267e1b5237ee4cb2f97bb73a6faadf9778783ca1d7c7f41b",
+      "operation": "clean",
+      "input_bytes": 202464,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8666293999995105
+    },
+    {
+      "input_hash": "5244451e0266fa940524444790eed9b72c059b56b9b8128661db03aa9703fee2",
+      "operation": "profile",
+      "input_bytes": 254188,
+      "columns_count": 3,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 0.8505018999567255
+    },
+    {
+      "input_hash": "5244451e0266fa940524444790eed9b72c059b56b9b8128661db03aa9703fee2",
+      "operation": "clean",
+      "input_bytes": 254188,
+      "columns_count": 3,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.852754499996081
+    },
+    {
+      "input_hash": "97624d35aafe3cc19b10f0422e1a4625dac61aa9e035f4a16f3a69a54ee9e854",
+      "operation": "profile",
+      "input_bytes": 1689520,
+      "columns_count": 6,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.1028347000246868
+    },
+    {
+      "input_hash": "97624d35aafe3cc19b10f0422e1a4625dac61aa9e035f4a16f3a69a54ee9e854",
+      "operation": "clean",
+      "input_bytes": 1689520,
+      "columns_count": 6,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 0.8501749999704771
+    },
+    {
+      "input_hash": "637a87dac1e819d1679873f4e67912f090fab4971aed9b345b62837d5587bbe5",
+      "operation": "profile",
+      "input_bytes": 8095710,
+      "columns_count": 12,
+      "trim": false,
+      "deduplicate": false,
+      "duration_seconds": 1.6099161999882199
+    },
+    {
+      "input_hash": "637a87dac1e819d1679873f4e67912f090fab4971aed9b345b62837d5587bbe5",
+      "operation": "clean",
+      "input_bytes": 8095710,
+      "columns_count": 12,
+      "trim": true,
+      "deduplicate": true,
+      "duration_seconds": 1.6346685999887995
+    }
+  ]
+}

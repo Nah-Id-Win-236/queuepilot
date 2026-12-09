@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QueuePilot — Work in motion</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="QueuePilot home"
+        ><span class="brand-mark">Q<span>↗</span></span
+        >QueuePilot<span class="version">0.1</span></a
+      >
+      <nav aria-label="Main navigation">
+        <button id="jobs-tab" class="nav active">Jobs</button
+        ><button id="experiments-tab" class="nav">Experiments</button
+        ><button id="learn-tab" class="nav">Field notes</button>
+      </nav>
+      <span class="local"><i></i> Local workspace</span>
+    </header>
+    <main>
+      <section id="jobs-panel">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">THE RIGHT WORK. AT THE RIGHT TIME.</p>
+            <h1>Keep your data<br />moving<span>.</span></h1>
+            <p class="intro">
+              A dependable queue for everyday CSV work.<br />Submit it. Track
+              it. Get on with your day.
+            </p>
+          </div>
+          <div class="flow" aria-label="Workflow">
+            <div><span>01</span> Submit a CSV</div>
+            <div><span>02</span> Workers take it from here</div>
+            <div><span>03</span> Collect the result</div>
+          </div>
+        </div>
+        <div id="overview" class="metrics" aria-label="Queue overview"></div>
+        <div class="workspace">
+          <aside class="card submit-card">
+            <div class="card-heading">
+              <h2>New job</h2>
+              <span class="mono">CSV → RESULT</span>
+            </div>
+            <form id="submit-form">
+              <label class="drop" for="file-input"
+                ><span class="upload-icon">↥</span
+                ><strong id="file-label">Choose a CSV file</strong
+                ><span>UTF-8 · up to 25 MB</span
+                ><input
+                  id="file-input"
+                  name="file"
+                  type="file"
+                  accept=".csv,text/csv"
+                  required /></label
+              ><button type="button" id="sample" class="text-button">
+                Or try a generated sample ↗</button
+              ><label class="field"
+                >Operation<select id="operation" name="operation">
+                  <option value="profile">Profile dataset</option>
+                  <option value="clean">Clean dataset</option>
+                </select></label
+              >
+              <p class="help" id="operation-help">
+                Understand missing values, duplicates and numeric columns.
+              </p>
+              <div id="clean-options" hidden>
+                <label class="check"
+                  ><input type="checkbox" name="trim" id="trim" checked /> Trim
+                  whitespace in text</label
+                ><label class="check"
+                  ><input
+                    type="checkbox"
+                    name="deduplicate"
+                    id="deduplicate"
+                    checked
+                  />
+                  Remove exact duplicate rows</label
+                >
+              </div>
+              <button type="submit" id="submit" class="primary">
+                Add to queue <span>↗</span>
+              </button>
+              <p class="footnote">
+                Files stay on this computer. Your original is preserved. No
+                cloud AI or paid API.
+              </p>
+            </form>
+          </aside>
+          <section class="card queue-card">
+            <div class="card-heading">
+              <h2>Job queue <span id="job-count" class="counter">0</span></h2>
+              <button id="refresh" class="text-button">Refresh ↻</button>
+            </div>
+            <div class="queue-controls">
+              <label
+                >Scheduling<select id="policy">
+                  <option value="fifo">First in, first out</option>
+                  <option value="shortest">Predicted shortest first</option>
+                  <option value="ageing">Shortest + 60s ageing</option>
+                </select></label
+              ><span class="help"
+                >Predictions guide ordering, not guarantees.</span
+              >
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>File / operation</th>
+                    <th>Status</th>
+                    <th>Estimate</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="job-list"></tbody>
+              </table>
+            </div>
+            <div id="empty" class="empty">
+              <span class="empty-symbol">≋</span>
+              <h3>A clear runway.</h3>
+              <p>
+                Add your first CSV job.<br />Two local workers will pick it up.
+              </p>
+            </div>
+          </section>
+        </div>
+        <div class="lower-grid">
+          <section class="card">
+            <div class="card-heading">
+              <h2>Investigation desk</h2>
+              <span class="mono">DETAILS &amp; ATTEMPTS</span>
+            </div>
+            <div id="detail" class="detail empty-detail">
+              Select a job to follow its progress, inspect attempts and download
+              results.
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-heading">
+              <h2>Workers</h2>
+              <span class="mono">LIVE HEARTBEATS</span>
+            </div>
+            <div id="workers" class="workers"></div>
+            <p class="footnote padded">
+              A worker lease expires after 30 seconds without a heartbeat. Work
+              can be retried; only the current lease can publish a result.
+            </p>
+          </section>
+        </div>
+      </section>
+      <section id="experiments-panel" hidden>
+        <div class="section-intro">
+          <p class="eyebrow">MEASURE BEFORE YOU OPTIMISE</p>
+          <h1>Does smarter<br />scheduling help<span>?</span></h1>
+          <p class="intro">
+            Compare a simple baseline with a local runtime predictor.<br />Separate
+            measured execution from simulated scheduling.
+          </p>
+        </div>
+        <div class="lower-grid">
+          <section class="card">
+            <div class="card-heading">
+              <h2>Runtime predictor</h2>
+              <span class="mono">LOCAL ML</span>
+            </div>
+            <div class="padded">
+              <div id="model"></div>
+              <button class="primary" id="train">
+                Train on successful jobs ↗
+              </button>
+              <p class="footnote">
+                Requires 10 distinct files. Input hashes stay in one split.
+                Prediction uses file size, columns, operation and cleaning
+                options—not the eventual result.
+              </p>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-heading">
+              <h2>Reproducible experiment</h2>
+              <span class="mono">NO CLOUD COMPUTE</span>
+            </div>
+            <div class="padded">
+              <p>
+                Generate controlled CSV workloads, measure real processing, then
+                compare FIFO, shortest-first and ageing.
+              </p>
+              <pre>python -m queuepilot benchmark</pre>
+              <p class="footnote">
+                Runs locally with two workers for the paired live comparison.
+                Generated benchmark inputs are removed afterwards. User jobs are
+                kept separate.
+              </p>
+            </div>
+          </section>
+        </div>
+        <section class="card experiment-results">
+          <div class="card-heading">
+            <h2>Evaluation results</h2>
+            <span class="mono">EVIDENCE, NOT A PROMISE</span>
+          </div>
+          <div id="experiments" class="padded"></div>
+        </section>
+      </section>
+      <section id="learn-panel" hidden>
+        <div class="section-intro">
+          <p class="eyebrow">UNDER THE SURFACE</p>
+          <h1>Built to be<br />understood<span>.</span></h1>
+          <p class="intro">Four ideas that make a small queue dependable.</p>
+        </div>
+        <div class="notes">
+          <article class="card padded">
+            <span class="eyebrow">01 / BACKEND</span>
+            <h2>Requests do not do the heavy work.</h2>
+            <p>
+              The API stores a job. A separate worker claims it in a short
+              PostgreSQL transaction. Other workers skip locked rows instead of
+              claiming the same attempt.
+            </p>
+            <p class="exercise">
+              Try it: submit several jobs and watch two workers progress
+              independently.
+            </p>
+          </article>
+          <article class="card padded">
+            <span class="eyebrow">02 / RECOVERY</span>
+            <h2>A lease is temporary ownership.</h2>
+            <p>
+              Heartbeats extend an attempt's lease. If its worker stops, the
+              lease expires and another attempt can take over. A late result
+              from the old worker cannot replace the new attempt.
+            </p>
+            <p class="exercise">
+              Reason it through: why is a lease token checked again at
+              completion?
+            </p>
+          </article>
+          <article class="card padded">
+            <span class="eyebrow">03 / MACHINE LEARNING</span>
+            <h2>A baseline comes first.</h2>
+            <p>
+              Without a model, runtime estimates use the median for that
+              operation. A random forest must earn its place against that simple
+              baseline on different input files.
+            </p>
+            <p class="exercise">
+              Inspect the saved evaluation: when does lower prediction error
+              fail to improve waiting time?
+            </p>
+          </article>
+          <article class="card padded">
+            <span class="eyebrow">04 / TRADEOFFS</span>
+            <h2>Fast jobs should not hide slow ones.</h2>
+            <p>
+              Shortest-first can lower average waiting time while making long
+              jobs wait. Ageing gives jobs older than 60 seconds priority. FIFO
+              remains the default.
+            </p>
+            <p class="exercise">
+              Compare average and maximum waiting time. Which policy would you
+              choose for interactive work?
+            </p>
+          </article>
+        </div>
+      </section>
+      <div id="message" role="status" aria-live="polite" hidden></div>
+    </main>
+    <footer>
+      <span>QueuePilot / Work in motion.</span
+      ><span>PostgreSQL leases · Local workers · Measured ML</span
+      ><a href="/docs">API documentation ↗</a>
+    </footer>
+  </body>
+</html>

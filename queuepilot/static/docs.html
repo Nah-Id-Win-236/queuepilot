@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QueuePilot API</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <div class="section-intro">
+        <p class="eyebrow">LOCAL API REFERENCE</p>
+        <h1>QueuePilot API<span>.</span></h1>
+        <p class="intro">
+          This reference works offline.
+          <a href="/openapi.json">Full OpenAPI schema</a> ·
+          <a href="/">Back to workspace</a>
+        </p>
+      </div>
+      <section class="card padded">
+        <h2>Submit and inspect jobs</h2>
+        <p>
+          POST /api/jobs accepts multipart fields: file (.csv), operation
+          (profile or clean), trim and deduplicate (booleans). An optional
+          Idempotency-Key header prevents duplicate submissions; reusing a key
+          with different input returns 409.
+        </p>
+        <pre>
+curl http://127.0.0.1:8770/api/jobs -F "file=@orders.csv" -F "operation=profile"</pre>
+        <table>
+          <tr>
+            <th>Method</th>
+            <th>Route</th>
+            <th>Purpose</th>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/api/health</td>
+            <td>Database, policy and local storage</td>
+          </tr>
+          <tr>
+            <td>GET / POST</td>
+            <td>/api/jobs</td>
+            <td>List recent 100 jobs / submit CSV</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/api/jobs/{id}</td>
+            <td>Job, summary and attempt history</td>
+          </tr>
+          <tr>
+            <td>POST</td>
+            <td>/api/jobs/{id}/cancel</td>
+            <td>Request cooperative cancellation</td>
+          </tr>
+          <tr>
+            <td>POST</td>
+            <td>/api/jobs/{id}/retry</td>
+            <td>Retry a failed or cancelled job</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/api/jobs/{id}/results/{artifact}</td>
+            <td>Download summary.json or cleaned.csv after success</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/api/workers</td>
+            <td>Recent heartbeats and current jobs</td>
+          </tr>
+          <tr>
+            <td>GET / PUT</td>
+            <td>/api/policy</td>
+            <td>Read/set fifo, shortest or ageing</td>
+          </tr>
+          <tr>
+            <td>GET / POST</td>
+            <td>/api/model / /api/model/train</td>
+            <td>Inspect / locally train duration predictor</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/api/experiments</td>
+            <td>Saved benchmark, if run</td>
+          </tr>
+        </table>
+        <p>
+          UTF-8 CSV only. 25 MB, 100 columns, 500,000 rows maximum. Failures
+          return JSON detail messages. Processing is at least once; current
+          lease tokens guard completion. This is a local, single-user API,
+          without internet-facing authentication.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

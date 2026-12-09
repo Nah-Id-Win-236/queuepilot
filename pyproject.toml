@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "queuepilot-local"
+version = "0.1.0"
+description = "Local CSV job processing with PostgreSQL leases and measured ML scheduling."
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pandas>=2.2,<4", "scikit-learn>=1.5,<2", "psycopg[binary]>=3.2,<4", "python-multipart>=0.0.20", "httpx>=0.27,<1", "psutil>=6,<8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[project.scripts]
+queuepilot = "queuepilot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["queuepilot*"]
+
+[tool.setuptools.package-data]
+queuepilot = ["static/*", "schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"queuepilot/app.py" = ["B008"]
