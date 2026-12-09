@@ -4,7 +4,9 @@ import json
 import math
 import os
 import pickle
+import time
 from pathlib import Path
+from uuid import uuid4
 
 import numpy as np
 from sklearn.ensemble import RandomForestRegressor
@@ -65,18 +67,35 @@ class Predictor:
         self.artifact = None
 
     def load(self):
-        if self.path.exists():
+        try:
             stamp = self.path.stat().st_mtime_ns
             if self.stamp != stamp:
-                # Only the project's locally trained artifact is loaded. No model upload API exists.
+                # Only trusted, locally trained artifacts are supported, never uploads.
                 with self.path.open("rb") as stream:
-                    self.artifact = pickle.load(stream)
-                self.stamp = stamp
+                    artifact = pickle.load(stream)
+                if (
+                    not isinstance(artifact, dict)
+                    or not hasattr(artifact.get("model"), "predict")
+                    or not isinstance(artifact.get("metrics"), dict)
+                    or not isinstance(artifact.get("baseline"), dict)
+                ):
+                    raise ValueError("Invalid local model artifact")
+                self.artifact, self.stamp = artifact, stamp
+        except (
+            OSError,
+            EOFError,
+            pickle.UnpicklingError,
+            ValueError,
+            AttributeError,
+            ImportError,
+            TypeError,
+        ):
+            self.artifact, self.stamp = None, None
         return self.artifact
 
     def predict(self, row, samples=()):
         artifact = self.load()
-        if artifact:
+        if artifact and row["operation"] in artifact["baseline"]:
             prediction = float(np.expm1(artifact["model"].predict([features(row)])[0]))
             return max(0.05, prediction), "random_forest"
         relevant = [s["duration_seconds"] for s in samples if s["operation"] == row["operation"]]
@@ -86,9 +105,21 @@ class Predictor:
 
     def save(self, artifact):
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = self.path.with_suffix(".tmp")
-        with temporary.open("wb") as stream:
-            pickle.dump(artifact, stream)
-        os.replace(temporary, self.path)
+        temporary = self.path.with_suffix(f".{uuid4().hex}.tmp")
+        try:
+            with temporary.open("wb") as stream:
+                pickle.dump(artifact, stream)
+            # Windows may briefly deny replacement while another process opens
+            # the old artifact. Keep the old model intact and retry for <= 0.55 s.
+            for attempt in range(11):
+                try:
+                    os.replace(temporary, self.path)
+                    break
+                except PermissionError:
+                    if attempt == 10:
+                        raise
+                    time.sleep(0.01 * (attempt + 1))
+        finally:
+            temporary.unlink(missing_ok=True)
         self.stamp = None
         (self.path.parent / "metrics.json").write_text(json.dumps(artifact["metrics"], indent=2))

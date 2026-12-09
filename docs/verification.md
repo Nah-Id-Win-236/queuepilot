@@ -1,5 +1,7 @@
 # Release verification — 0.1.0
 
+**Follow-up 0.1.1:** 68 tests pass, including the new CSV pack and numeric/model-lifecycle regressions. A live API check verified 48 successful jobs, three expected one-attempt invalid failures and four upload rejections, with downloaded content checked against an independent oracle. The precision and model fallback fixes, dataset attribution and fresh-file ML holdout results are recorded in [CSV testing](csv-testing.md). The historical 0.1.0 results below are retained rather than rewritten as current measurements.
+
 Verified on Windows with Python 3.13 and PostgreSQL 17.12 on 9 December 2026.
 
 ## Automated and integration checks

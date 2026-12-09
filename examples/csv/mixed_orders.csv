@@ -1,0 +1,7 @@
+order_id,customer,amount,country
+1, Test One ,10.5, NZ 
+1,Test One,10.5,NZ
+2,"Test, Two",,NZ
+2,"Test, Two",,NZ
+3,"Test ""Three""",-2,AU
+4, ,0,NZ

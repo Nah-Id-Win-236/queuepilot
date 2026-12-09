@@ -351,6 +351,7 @@ select {
 }
 .table-scroll {
   overflow: auto;
+  max-height: 420px;
 }
 table {
   width: 100%;

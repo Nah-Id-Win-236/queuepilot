@@ -1,0 +1,655 @@
+{
+  "scope": "Live loopback API check on public/controlled CSVs, with two local workers. Not a general model-accuracy study.",
+  "csv_files": 31,
+  "run_id": "67a1a34f741c",
+  "api_rejections": [
+    {
+      "file": "invalid_duplicate_headers.csv",
+      "status": 422
+    },
+    {
+      "file": "invalid_encoding.csv",
+      "status": 422
+    },
+    {
+      "file": "invalid_nul.csv",
+      "status": 422
+    },
+    {
+      "file": "invalid_column_limit.csv",
+      "status": 422
+    }
+  ],
+  "jobs": [
+    {
+      "file": "iris.csv",
+      "family": "public_ml",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7873503000009805,
+      "predicted_seconds": 1.0376214211488648,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "iris.csv",
+      "family": "public_ml",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7889858999988064,
+      "predicted_seconds": 0.9600353387573344,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "wine.csv",
+      "family": "public_ml",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7869746999931522,
+      "predicted_seconds": 1.306735160585447,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "wine.csv",
+      "family": "public_ml",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7850470000412315,
+      "predicted_seconds": 1.2019988463091917,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "mixed_orders.csv",
+      "family": "correctness",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7955100000253879,
+      "predicted_seconds": 0.9386316182369958,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "mixed_orders.csv",
+      "family": "correctness",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7918893999885768,
+      "predicted_seconds": 0.863843524001964,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "precision_offset.csv",
+      "family": "correctness",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.783867999969516,
+      "predicted_seconds": 0.9386316182369958,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "precision_offset.csv",
+      "family": "correctness",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7844152000034228,
+      "predicted_seconds": 0.863843524001964,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "quoted_unicode.csv",
+      "family": "correctness",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7835592000046745,
+      "predicted_seconds": 0.9386316182369958,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "quoted_unicode.csv",
+      "family": "correctness",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.6397326999576762,
+      "predicted_seconds": 0.863843524001964,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "header_only.csv",
+      "family": "correctness",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7847330999793485,
+      "predicted_seconds": 0.9386316182369958,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "header_only.csv",
+      "family": "correctness",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7829112999606878,
+      "predicted_seconds": 0.863843524001964,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "all_missing.csv",
+      "family": "correctness",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7834565999801271,
+      "predicted_seconds": 0.9386316182369958,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "all_missing.csv",
+      "family": "correctness",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7844792000250891,
+      "predicted_seconds": 0.863843524001964,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "literal_missing_names.csv",
+      "family": "correctness",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7836077000247315,
+      "predicted_seconds": 0.9386316182369958,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "literal_missing_names.csv",
+      "family": "correctness",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7834763000137173,
+      "predicted_seconds": 0.863843524001964,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_00.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7842563000158407,
+      "predicted_seconds": 0.9386316182369958,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_00.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.6468710000044666,
+      "predicted_seconds": 0.863843524001964,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_01.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7834385000169277,
+      "predicted_seconds": 0.8688714863734881,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_01.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7833860000246204,
+      "predicted_seconds": 0.8819475305121727,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_02.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7845767000108026,
+      "predicted_seconds": 0.8778610070403849,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_02.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7852261000080034,
+      "predicted_seconds": 0.8726252037215407,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_03.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7863743000198156,
+      "predicted_seconds": 0.882253312047752,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_03.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7840867000049911,
+      "predicted_seconds": 0.8790498410810477,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_04.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7831484999624081,
+      "predicted_seconds": 1.1676701439087736,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_04.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7825099000474438,
+      "predicted_seconds": 1.0680334689088573,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_05.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7848458999651484,
+      "predicted_seconds": 0.8508415785566172,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_05.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7874632000457495,
+      "predicted_seconds": 0.8603162240776541,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_06.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7830699000041932,
+      "predicted_seconds": 0.8476425926346649,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_06.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7842137000407092,
+      "predicted_seconds": 0.8516203180311683,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_07.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7835728999925777,
+      "predicted_seconds": 0.8857469259261359,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_07.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7835316000273451,
+      "predicted_seconds": 0.8787816059233595,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_08.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7838968000141904,
+      "predicted_seconds": 0.8541325904007417,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_08.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7853743999730796,
+      "predicted_seconds": 0.8584333485776765,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_09.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7823233000235632,
+      "predicted_seconds": 0.8458796045267221,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_09.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7843381999991834,
+      "predicted_seconds": 0.8492852904251993,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_10.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7877640000078827,
+      "predicted_seconds": 0.8544707587334905,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_10.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7855343999690376,
+      "predicted_seconds": 0.8626691736332177,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_11.csv",
+      "family": "runtime_training",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 1.0363975999644026,
+      "predicted_seconds": 0.9735076606421995,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_training_11.csv",
+      "family": "runtime_training",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.784546600014437,
+      "predicted_seconds": 0.8965888397925357,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "invalid_field_count.csv",
+      "family": "negative",
+      "operation": "profile",
+      "state": "failed",
+      "attempts": 1,
+      "duration_seconds": 0.7841058999765664,
+      "predicted_seconds": 0.9386316182369958,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "invalid_unclosed_quote.csv",
+      "family": "negative",
+      "operation": "profile",
+      "state": "failed",
+      "attempts": 1,
+      "duration_seconds": 0.784309700015001,
+      "predicted_seconds": 0.9386316182369958,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "invalid_row_limit.csv",
+      "family": "negative",
+      "operation": "profile",
+      "state": "failed",
+      "attempts": 1,
+      "duration_seconds": 0.7856048999819905,
+      "predicted_seconds": 1.1173307472002056,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_holdout_00.csv",
+      "family": "runtime_holdout",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7860251000383869,
+      "predicted_seconds": 0.7634813677840171,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_holdout_00.csv",
+      "family": "runtime_holdout",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7848319000331685,
+      "predicted_seconds": 0.7264536043242289,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_holdout_01.csv",
+      "family": "runtime_holdout",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7832354999845847,
+      "predicted_seconds": 0.7845112433876413,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_holdout_01.csv",
+      "family": "runtime_holdout",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7847857999731787,
+      "predicted_seconds": 0.7841504118527258,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_holdout_02.csv",
+      "family": "runtime_holdout",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7843285000417382,
+      "predicted_seconds": 0.785704155164026,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_holdout_02.csv",
+      "family": "runtime_holdout",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7851554999942891,
+      "predicted_seconds": 0.7847997266718723,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_holdout_03.csv",
+      "family": "runtime_holdout",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7842662999755703,
+      "predicted_seconds": 0.7845343025453666,
+      "prediction_source": "random_forest"
+    },
+    {
+      "file": "runtime_holdout_03.csv",
+      "family": "runtime_holdout",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7871696000220254,
+      "predicted_seconds": 0.7799199831938313,
+      "prediction_source": "random_forest"
+    }
+  ],
+  "external_holdout": [
+    {
+      "file": "runtime_holdout_00.csv",
+      "family": "runtime_holdout",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7860251000383869,
+      "predicted_seconds": 0.7634813677840171,
+      "prediction_source": "random_forest",
+      "baseline_seconds": 0.7838968000141904
+    },
+    {
+      "file": "runtime_holdout_00.csv",
+      "family": "runtime_holdout",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7848319000331685,
+      "predicted_seconds": 0.7264536043242289,
+      "prediction_source": "random_forest",
+      "baseline_seconds": 0.7842137000407092
+    },
+    {
+      "file": "runtime_holdout_01.csv",
+      "family": "runtime_holdout",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7832354999845847,
+      "predicted_seconds": 0.7845112433876413,
+      "prediction_source": "random_forest",
+      "baseline_seconds": 0.7838968000141904
+    },
+    {
+      "file": "runtime_holdout_01.csv",
+      "family": "runtime_holdout",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7847857999731787,
+      "predicted_seconds": 0.7841504118527258,
+      "prediction_source": "random_forest",
+      "baseline_seconds": 0.7842137000407092
+    },
+    {
+      "file": "runtime_holdout_02.csv",
+      "family": "runtime_holdout",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7843285000417382,
+      "predicted_seconds": 0.785704155164026,
+      "prediction_source": "random_forest",
+      "baseline_seconds": 0.7838968000141904
+    },
+    {
+      "file": "runtime_holdout_02.csv",
+      "family": "runtime_holdout",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7851554999942891,
+      "predicted_seconds": 0.7847997266718723,
+      "prediction_source": "random_forest",
+      "baseline_seconds": 0.7842137000407092
+    },
+    {
+      "file": "runtime_holdout_03.csv",
+      "family": "runtime_holdout",
+      "operation": "profile",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7842662999755703,
+      "predicted_seconds": 0.7845343025453666,
+      "prediction_source": "random_forest",
+      "baseline_seconds": 0.7838968000141904
+    },
+    {
+      "file": "runtime_holdout_03.csv",
+      "family": "runtime_holdout",
+      "operation": "clean",
+      "state": "succeeded",
+      "attempts": 1,
+      "duration_seconds": 0.7871696000220254,
+      "predicted_seconds": 0.7799199831938313,
+      "prediction_source": "random_forest",
+      "baseline_seconds": 0.7842137000407092
+    }
+  ],
+  "training_metrics": {
+    "training_samples": 30,
+    "test_samples": 12,
+    "training_files": 15,
+    "test_files": 6,
+    "model_mae_seconds": 0.029030845261935573,
+    "baseline_mae_seconds": 0.02250900832101858,
+    "features": [
+      "log_input_bytes",
+      "columns_count",
+      "operation",
+      "trim",
+      "deduplicate"
+    ],
+    "group_overlap": 0
+  },
+  "external_holdout_metrics": {
+    "files": 4,
+    "jobs": 8,
+    "model_mae_seconds": 0.01151027591618925,
+    "baseline_mae_seconds": 0.0010848499878193252,
+    "source_hash_overlap_before_fit": 0,
+    "note": "Four generated files first submitted after explicit training; their later samples are now eligible for future retraining. Small, related-generator holdout, not production accuracy."
+  },
+  "counts": {
+    "api_rejected": 4,
+    "succeeded": 48,
+    "terminal_invalid_failures": 3,
+    "verified_jobs": 51
+  }
+}

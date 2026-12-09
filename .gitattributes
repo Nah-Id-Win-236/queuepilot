@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.jpg binary
+# CSV fixtures deliberately include whitespace and exact byte/encoding cases.
+examples/csv/*.csv -text whitespace=-blank-at-eol

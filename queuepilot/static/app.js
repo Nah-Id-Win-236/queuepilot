@@ -66,10 +66,12 @@ $("file-input").onchange = () => {
 };
 $("sample").onclick = () => {
   let rows = ["order_id,category,amount"];
-  for (let i = 0; i < 3000; i++)
+  for (let i = 0; i < 3000; i++) {
+    const base = Math.floor(i / 2);
     rows.push(
-      `${Math.floor(i / 2)}, category_${i % 5} ,${i % 17 === 0 ? "" : (i % 300) + ".50"}`,
+      `${base}, category_${base % 5} ,${base % 17 === 0 ? "" : (base % 300) + ".50"}`,
     );
+  }
   sampleFile = new File([rows.join("\n")], "sample-orders.csv", {
     type: "text/csv",
   });

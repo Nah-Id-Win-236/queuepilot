@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from .config import MAX_BYTES, MAX_COLUMNS, MAX_ROWS
@@ -28,6 +29,8 @@ def inspect_csv(path: Path):
         with path.open(encoding="utf-8-sig", newline="") as stream:
             reader = csv.reader(stream, strict=True)
             header = next(reader, None)
+            if header and any("\x00" in cell for cell in header):
+                raise InvalidInput("Binary/NUL-containing files are not supported.")
             if (
                 not header
                 or len(header) > MAX_COLUMNS
@@ -39,6 +42,8 @@ def inspect_csv(path: Path):
             for row in reader:
                 if not row:
                     continue
+                if any("\x00" in cell for cell in row):
+                    raise InvalidInput("Binary/NUL-containing files are not supported.")
                 rows += 1
                 if len(row) != len(header):
                     raise InvalidInput(
@@ -62,8 +67,8 @@ def process_csv(input_path: Path, operation: str, options: dict, output: Path, c
         name: {
             "missing": 0,
             "numeric_count": 0,
-            "sum": 0.0,
-            "sum_squares": 0.0,
+            "mean": 0.0,
+            "m2": 0.0,
             "min": None,
             "max": None,
         }
@@ -106,9 +111,33 @@ def process_csv(input_path: Path, operation: str, options: dict, output: Path, c
                         float
                     )
                     if len(numeric):
-                        stat["numeric_count"] += len(numeric)
-                        stat["sum"] += float(numeric.sum())
-                        stat["sum_squares"] += float((numeric * numeric).sum())
+                        previous = stat["numeric_count"]
+                        count = len(numeric)
+                        combined = previous + count
+                        values = numeric.to_numpy()
+                        # Centre first, then merge central moments. E[x^2]-E[x]^2
+                        # loses small variations when values have a large offset.
+                        with np.errstate(over="ignore", invalid="ignore"):
+                            offsets = values - values[0]
+                            chunk_mean = (
+                                float(values[0] + offsets.mean())
+                                if np.isfinite(offsets).all()
+                                else math.fsum(float(v) / count for v in values)
+                            )
+                            chunk_m2 = float(np.square(values - chunk_mean).sum())
+                            delta = np.float64(chunk_mean) - np.float64(stat["mean"])
+                            merged_m2 = (
+                                stat["m2"]
+                                + chunk_m2
+                                + float(delta * delta * (previous / combined) * count)
+                                if previous
+                                else chunk_m2
+                            )
+                        stat["mean"] = stat["mean"] * (previous / combined) + chunk_mean * (
+                            count / combined
+                        )
+                        stat["m2"] = merged_m2
+                        stat["numeric_count"] = combined
                         low, high = float(numeric.min()), float(numeric.max())
                         stat["min"] = low if stat["min"] is None else min(low, stat["min"])
                         stat["max"] = high if stat["max"] is None else max(high, stat["max"])
@@ -145,12 +174,8 @@ def process_csv(input_path: Path, operation: str, options: dict, output: Path, c
         columns = {}
         for name, stat in stats.items():
             count = stat["numeric_count"]
-            mean = stat["sum"] / count if count else None
-            variance = (
-                max(0, stat["sum_squares"] / count - mean * mean)
-                if count and math.isfinite(stat["sum_squares"])
-                else None
-            )
+            mean = stat["mean"] if count else None
+            variance = max(0, stat["m2"] / count) if count and math.isfinite(stat["m2"]) else None
             columns[name] = {
                 "inferred_type": "empty"
                 if total == stat["missing"]

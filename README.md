@@ -34,6 +34,8 @@ Preview old-result cleanup with `python -m queuepilot prune --older-than-days 7`
 
 ## Useful CSV operations
 
+For ready-to-upload datasets, open [the CSV examples](examples/csv/README.md). The [CSV test guide](docs/csv-testing.md) covers the complete 31-file pack, real Iris/Wine attribution, generated runtime-training/holdout files, independent expected results and live app checks.
+
 - **Profile:** row/column counts, duplicate rows, missing values, inferred numeric/mixed/empty columns, and numeric summaries in JSON. Empty and whitespace-only strings count as missing; literal strings such as `NA` are preserved. Numeric summaries use finite numeric values and floating-point arithmetic.
 - **Clean:** independently select trimming surrounding whitespace and removing exact duplicate rows. Deduplication follows trimming when both are selected. A new CSV and JSON change summary are produced; the original is preserved. No imputation, arbitrary code, external URL fetching or silent type conversion.
 - UTF-8/BOM CSV, up to 25 MB, 100 unique non-empty column names and 500,000 records. Quoted multiline fields are supported. Headers are validated at submission; full structural validation occurs in the worker, and malformed files fail without automatic retries.
@@ -66,7 +68,7 @@ The evaluation includes nine discrete-event replays (three arrival-order seeds, 
 
 See [saved results](examples/evaluation.json), [evaluation discussion](docs/evaluation.md) and [learning milestones](docs/learning.md). Synthetic workload results are not production accuracy or a promise of faster queues. A lower prediction error need not produce better scheduling. FIFO remains the default regardless of benchmark results.
 
-The verified run measured 120 jobs, with held-out mean absolute prediction error of 0.0392 seconds for the model and 0.1089 seconds for the operation-median baseline. Small live scheduling measurements are noisy; see the evaluation discussion rather than treating them as a general speedup claim.
+The initial 0.1.0 benchmark measured 120 jobs, with held-out mean absolute prediction error of 0.0392 seconds for the model and 0.1089 seconds for the operation-median baseline. Small live scheduling measurements are noisy; see the evaluation discussion rather than treating them as a general speedup claim. A separate 0.1.1 CSV-pack holdout favoured the simple baseline (0.00108 s MAE versus 0.0115 s for the model on eight jobs). Both results are retained; no general improvement is claimed.
 
 Benchmark SQL tables are isolated in a generated schema, and its temporary datasets are removed afterwards. The local model and report remain. Do not run a benchmark while relying on latency measurements from other work on the same computer.
 
@@ -105,7 +107,7 @@ python -m ruff format --check .
 node --check queuepilot/static/app.js
 ```
 
-The verified release has **33 passing tests**. They exercise CSV results and limits, simultaneous claims, an actual worker-supervisor crash, abandoned leases, rejected stale completions, retries, cancellation, subprocess timeout, API downloads, grouped training and scheduling logic. See [release verification](docs/verification.md) for actual run results and browser checks.
+The current release has **68 passing tests**, plus a completed 51-job live CSV-pack check. Tests exercise independently checked public/generated CSVs, numeric stability across chunks, model removal/corruption/concurrent saves, simultaneous claims, an actual worker-supervisor crash, abandoned leases, rejected stale completions, retries, cancellation, subprocess timeout, API downloads, grouped training and scheduling logic. See [release verification](docs/verification.md) and [the CSV test report](docs/csv-testing.md) for results and limits.
 
 ## Cost, storage and limits
 
